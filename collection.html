@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TIB Geneva Watch — The Collection</title>
+<meta name="description" content="TIB Geneva Watch — Curated collection of rare Swiss timepieces. Rolex, Audemars Piguet, Patek Philippe, Vacheron Constantin." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Raleway:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+<style>
+:root{
+  --black:#FAFAFA;
+  --gold:#121212;
+  --gold-dim:#959595;
+  --champagne:#000000;
+  --offwhite:#0F0F0F;
+  --ease: cubic-bezier(.77,0,.18,1);
+  --serif: "Playfair Display", serif;
+  --sans: "Raleway", sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{background:var(--black);color:var(--offwhite);font-family:var(--sans);overflow-x:hidden;}
+body{font-weight:300;line-height:1.6;letter-spacing:.02em;-webkit-font-smoothing:antialiased;}
+img,svg{display:block;max-width:100%;}
+a{color:inherit;text-decoration:none;}
+::selection{background:var(--gold);color:var(--black);}
+
+/* Header */
+.top{
+  position:fixed;top:0;left:0;right:0;z-index:40;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px clamp(24px,4vw,60px);
+  background:rgba(250,250,250,.8);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(0,0,0,.06);
+}
+.top .logo{font-family:var(--serif);font-weight:600;letter-spacing:.3em;text-transform:uppercase;font-size:18px;color:var(--champagne);}
+.top .logo span{color:var(--gold);}
+.top .back{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);
+  transition:gap .3s ease,color .3s ease;
+}
+.top .back:hover{gap:16px;color:var(--champagne);}
+.top .back svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.4;}
+
+/* Hero */
+.coll-hero{
+  padding:160px clamp(24px,5vw,80px) 80px;
+  text-align:center;border-bottom:1px solid rgba(0,0,0,.08);
+}
+.coll-hero .eyebrow{
+  display:inline-flex;align-items:center;gap:14px;
+  font-size:11px;letter-spacing:.55em;text-transform:uppercase;color:var(--gold);
+  margin-bottom:26px;
+}
+.coll-hero .eyebrow span{width:38px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.coll-hero h1{
+  font-family:var(--serif);font-weight:500;font-size:clamp(48px,7vw,108px);
+  line-height:1.03;letter-spacing:-.02em;color:var(--champagne);
+}
+.coll-hero h1 em{font-style:italic;color:var(--gold);font-weight:400;}
+.coll-hero p{
+  max-width:620px;margin:30px auto 0;color:#5F5F5F;font-size:15px;line-height:1.7;
+}
+
+/* Filters */
+.filters{
+  display:flex;justify-content:center;gap:8px;flex-wrap:wrap;
+  padding:40px clamp(24px,4vw,60px);
+  border-bottom:1px solid rgba(0,0,0,.06);
+  position:sticky;top:66px;background:rgba(250,250,250,.92);backdrop-filter:blur(14px);z-index:20;
+}
+.filter-btn{
+  font-size:10px;letter-spacing:.35em;text-transform:uppercase;
+  padding:12px 22px;border:1px solid rgba(0,0,0,.15);background:transparent;color:var(--offwhite);
+  cursor:pointer;transition:all .3s ease;font-family:var(--sans);font-weight:500;
+}
+.filter-btn:hover{border-color:var(--gold);color:var(--gold);}
+.filter-btn.active{background:var(--gold);color:var(--black);border-color:var(--gold);}
+
+/* Grid */
+.collection{
+  max-width:1400px;margin:0 auto;padding:80px clamp(24px,4vw,60px) 120px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.5vw,36px);
+}
+@media (max-width:1000px){.collection{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:640px){.collection{grid-template-columns:1fr;}}
+
+.watch-card{
+  position:relative;background:#FFFFFF;border:1px solid rgba(0,0,0,.08);
+  padding:24px;display:flex;flex-direction:column;
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.12), 0 6px 20px -10px rgba(0,0,0,.05);
+  transition: transform .5s var(--ease), box-shadow .5s var(--ease), border-color .4s ease, opacity .4s ease;
+  cursor:pointer;
+}
+.watch-card.hidden{display:none;}
+.watch-card:hover{
+  transform:translateY(-8px);
+  border-color:rgba(0,0,0,.25);
+  box-shadow:0 50px 90px -20px rgba(0,0,0,.18), 0 20px 40px -10px rgba(0,0,0,.08);
+}
+.watch-face{
+  aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at center,#F5F5F5,#FFFFFF);
+  margin-bottom:22px;position:relative;overflow:hidden;
+}
+.watch-face img{
+  width:85%;height:85%;object-fit:contain;
+  filter:drop-shadow(0 20px 30px rgba(0,0,0,.18));
+  transition: transform .8s var(--ease);
+}
+.watch-card:hover .watch-face img{transform:scale(1.06);}
+.watch-card .tag{
+  position:absolute;top:18px;right:18px;z-index:2;
+  font-size:9px;letter-spacing:.35em;text-transform:uppercase;
+  padding:5px 10px;border:1px solid var(--gold);color:var(--gold);background:rgba(250,250,250,.8);
+}
+.watch-card .tag.sold{border-color:#888;color:#888;}
+.watch-brand{font-family:var(--serif);font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);}
+.watch-name{font-family:var(--serif);font-size:22px;margin-top:6px;color:var(--offwhite);font-weight:500;}
+.watch-meta{
+  margin-top:auto;padding-top:20px;display:flex;justify-content:space-between;align-items:center;
+  border-top:1px solid rgba(0,0,0,.1);
+}
+.watch-meta .price{font-size:12px;letter-spacing:.2em;color:#4F4F4F;}
+.watch-meta .view{
+  font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);
+  display:inline-flex;align-items:center;gap:8px;transition:gap .3s ease;
+}
+.watch-card:hover .watch-meta .view{gap:14px;}
+.watch-meta .view svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.6;}
+
+/* CTA */
+.coll-cta{
+  text-align:center;padding:100px clamp(24px,4vw,60px) 140px;
+  border-top:1px solid rgba(0,0,0,.08);background:#F7F7F7;
+}
+.coll-cta h2{
+  font-family:var(--serif);font-size:clamp(32px,4vw,54px);font-weight:500;
+  letter-spacing:-.02em;color:var(--champagne);
+}
+.coll-cta h2 em{font-style:italic;color:var(--gold);font-weight:400;}
+.coll-cta p{max-width:520px;margin:20px auto 40px;color:#5F5F5F;font-size:15px;}
+.coll-cta .btn{
+  display:inline-flex;align-items:center;gap:14px;
+  padding:20px 40px;border:1px solid var(--gold);
+  font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);
+  position:relative;overflow:hidden;transition:color .4s ease, gap .4s var(--ease);
+}
+.coll-cta .btn::before{
+  content:"";position:absolute;inset:0;background:var(--gold);transform:translateY(101%);
+  transition:transform .5s var(--ease);
+}
+.coll-cta .btn:hover{color:var(--black);gap:22px;}
+.coll-cta .btn:hover::before{transform:translateY(0);}
+.coll-cta .btn > *{position:relative;z-index:2;}
+
+footer{
+  padding:60px clamp(24px,4vw,60px) 40px;text-align:center;
+  border-top:1px solid rgba(0,0,0,.08);
+  font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:#858585;background:#FAFAFA;
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a href="index.html" class="back">
+    <svg viewBox="0 0 24 24"><path d="M14 6 L8 12 L14 18"/></svg>
+    Home
+  </a>
+  <a href="index.html" class="logo">TIB <span>·</span> Geneva</a>
+  <span style="width:100px;"></span>
+</header>
+
+<section class="coll-hero">
+  <div class="eyebrow"><span></span>The Complete Selection<span></span></div>
+  <h1>The <em>Collection</em></h1>
+  <p>A curated selection of authenticated Swiss timepieces. Each piece hand-inspected at our Geneva atelier — complete with full documentation and provenance.</p>
+</section>
+
+<div class="filters" id="filters">
+  <button class="filter-btn active" data-filter="all">All</button>
+  <button class="filter-btn" data-filter="rolex">Rolex</button>
+  <button class="filter-btn" data-filter="ap">Audemars Piguet</button>
+  <button class="filter-btn" data-filter="vc">Vacheron Constantin</button>
+  <button class="filter-btn" data-filter="patek">Patek Philippe</button>
+</div>
+
+<main class="collection" id="grid"></main>
+
+<section class="coll-cta">
+  <h2>Looking for a <em>specific piece?</em></h2>
+  <p>Our team sources rare references worldwide. Share your wishlist and we will hunt on your behalf — discreetly.</p>
+  <a href="index.html#contact" class="btn">
+    <span>Make an enquiry</span>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12 H19 M13 6 L19 12 L13 18"/></svg>
+  </a>
+</section>
+
+<footer>© TIB Geneva Watch — All Rights Reserved · Geneva, Switzerland</footer>
+
+<script>
+(() => {
+  const IMG = 'https://product-manager.maier.fr/media/products/c0a3360f-cdcd-465f-b968-fb4684e2853c/a9f24c9d-f14f-431f-814a-e107bd958709/m124060-0001-cover.webp';
+  const watches = [
+    {id:'submariner', brand:'Rolex', filter:'rolex', name:'Submariner Date', ref:'124060', year:'2023', price:'On request', tag:'New Arrival'},
+    {id:'royaloak', brand:'Audemars Piguet', filter:'ap', name:'Royal Oak Jumbo', ref:'15202ST', year:'2021', price:'On request', tag:'Rare'},
+    {id:'overseas', brand:'Vacheron Constantin', filter:'vc', name:'Overseas Automatic', ref:'4500V', year:'2022', price:'On request', tag:'Available'},
+    {id:'daytona', brand:'Rolex', filter:'rolex', name:'Cosmograph Daytona', ref:'116500LN', year:'2022', price:'On request', tag:'Available'},
+    {id:'nautilus', brand:'Patek Philippe', filter:'patek', name:'Nautilus', ref:'5711/1A', year:'2021', price:'On request', tag:'Rare'},
+    {id:'gmt', brand:'Rolex', filter:'rolex', name:'GMT-Master II · Pepsi', ref:'126710BLRO', year:'2023', price:'On request', tag:'Available'},
+    {id:'ro-chrono', brand:'Audemars Piguet', filter:'ap', name:'Royal Oak Chronograph', ref:'26331ST', year:'2020', price:'On request', tag:'Sold', sold:true},
+    {id:'aquanaut', brand:'Patek Philippe', filter:'patek', name:'Aquanaut', ref:'5167A', year:'2022', price:'On request', tag:'Available'},
+    {id:'overseas-chrono', brand:'Vacheron Constantin', filter:'vc', name:'Overseas Chronograph', ref:'5500V', year:'2021', price:'On request', tag:'Available'},
+    {id:'skydweller', brand:'Rolex', filter:'rolex', name:'Sky-Dweller', ref:'326934', year:'2023', price:'On request', tag:'New Arrival'},
+    {id:'calatrava', brand:'Patek Philippe', filter:'patek', name:'Calatrava', ref:'5227G', year:'2020', price:'On request', tag:'Available'},
+    {id:'ro-offshore', brand:'Audemars Piguet', filter:'ap', name:'Royal Oak Offshore', ref:'26470OR', year:'2021', price:'On request', tag:'Rare'},
+  ];
+
+  const grid = document.getElementById('grid');
+  watches.forEach(w => {
+    const a = document.createElement('a');
+    a.className = 'watch-card';
+    a.dataset.filter = w.filter;
+    a.href = `watch.html?id=${w.id}`;
+    a.innerHTML = `
+      <div class="tag ${w.sold?'sold':''}">${w.tag}</div>
+      <div class="watch-face">
+        <img src="${IMG}" alt="${w.brand} ${w.name}">
+      </div>
+      <div class="watch-brand">${w.brand}</div>
+      <div class="watch-name">${w.name} · Ref. ${w.ref}</div>
+      <div class="watch-meta">
+        <span class="price">${w.year} · ${w.price}</span>
+        <span class="view">View <svg viewBox="0 0 24 24"><path d="M5 12 H19 M13 6 L19 12 L13 18"/></svg></span>
+      </div>
+    `;
+    grid.appendChild(a);
+  });
+
+  /* Filters */
+  const buttons = document.querySelectorAll('.filter-btn');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      document.querySelectorAll('.watch-card').forEach(card => {
+        const match = (f === 'all') || (card.dataset.filter === f);
+        card.classList.toggle('hidden', !match);
+      });
+      ScrollTrigger.refresh();
+    });
+  });
+
+  /* Lenis */
+  const lenis = new Lenis({ duration:1.2, smoothWheel:true, easing:(t)=>Math.min(1,1.001-Math.pow(2,-10*t)) });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add((time)=>{ lenis.raf(time*1000); });
+  gsap.ticker.lagSmoothing(0);
+
+  /* Reveals */
+  gsap.from('.coll-hero .eyebrow', {opacity:0, y:20, duration:.8, ease:'power3.out'});
+  gsap.from('.coll-hero h1', {opacity:0, y:40, duration:1, delay:.15, ease:'power3.out'});
+  gsap.from('.coll-hero p', {opacity:0, y:20, duration:.8, delay:.35, ease:'power3.out'});
+  gsap.from('.filter-btn', {opacity:0, y:15, duration:.6, stagger:.04, delay:.5, ease:'power2.out'});
+
+  gsap.utils.toArray('.watch-card').forEach((c,i) => {
+    gsap.fromTo(c, {opacity:0, y:40}, {
+      opacity:1, y:0, duration:.8, ease:'power3.out',
+      scrollTrigger:{trigger:c, start:'top 90%', once:true}
+    });
+  });
+})();
+</script>
+</body>
+</html>
